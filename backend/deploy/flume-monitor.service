@@ -1,0 +1,20 @@
+[Unit]
+Description=Flume Cluster Monitor Backend
+After=network.target
+
+[Service]
+Type=simple
+User=flume
+Group=flume
+WorkingDirectory=/opt/flume-monitor/backend
+Environment="PATH=/opt/flume-monitor/venv/bin"
+ExecStart=/opt/flume-monitor/venv/bin/gunicorn app:app -c gunicorn_config.py
+ExecReload=/bin/kill -s HUP $MAINPID
+ExecStop=/bin/kill -s TERM $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
